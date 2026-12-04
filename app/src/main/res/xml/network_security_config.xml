@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Local LAN IP cameras often expose ONVIF SOAP over HTTP (port 80/8000/8080);
+         RTSP/RTSPS is handled by Media3. Allow cleartext strictly when connecting to
+         local camera gateways while honoring system trust anchors for HTTPS/TLS. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

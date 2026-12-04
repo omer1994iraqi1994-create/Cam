@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Cam Pro</string>
+    <string name="app_tagline">منصة احترافية لإدارة ومراقبة الكاميرات</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_live">المباشر</string>
+    <string name="nav_archive">الأرشيف</string>
+    <string name="nav_events">التنبيهات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_add_camera">إضافة كاميرا</string>
+    <string name="nav_remote">الاتصال عن بُعد</string>
+    <string name="nav_security">الأمان والمستخدمون</string>
+    <string name="nav_camera_control">التحكم بالكاميرا</string>
+
+    <!-- Common -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_test">اختبار</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_unlock">فتح القفل</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_lock_now">قفل التطبيق</string>
+    <string name="status_online">متصلة</string>
+    <string name="status_offline">غير متصلة</string>
+    <string name="status_connecting">جارٍ الاتصال</string>
+    <string name="status_unknown">غير مفحوصة</string>
+    <string name="status_auth_error">خطأ اعتماد</string>
+    <string name="status_live">مباشر</string>
+    <string name="status_rec">تسجيل</string>
+    <string name="role_admin">مدير</string>
+    <string name="role_operator">مشغّل</string>
+    <string name="role_viewer">مشاهد</string>
+
+    <!-- Auth & Lock -->
+    <string name="auth_setup_title">تهيئة الخزنة الآمنة</string>
+    <string name="auth_setup_subtitle">أنشئ حساب المدير المحلي لحماية بيانات الكاميرات بتشفير Android Keystore AES-256-GCM.</string>
+    <string name="auth_login_title">تسجيل دخول آمن</string>
+    <string name="auth_login_subtitle">أدخل بيانات حسابك المصرح به للمتابعة.</string>
+    <string name="auth_username">اسم المستخدم</string>
+    <string name="auth_display_name">الاسم الكامل</string>
+    <string name="auth_password">كلمة المرور (6 أحرف على الأقل)</string>
+    <string name="auth_create_admin">إنشاء حساب المدير</string>
+    <string name="auth_sign_in">تسجيل الدخول</string>
+    <string name="auth_lock_title">التطبيق مقفل</string>
+    <string name="auth_lock_subtitle">أدخل رمز PIN أو افتح باستخدام البصمة.</string>
+    <string name="auth_use_biometric">استخدام البصمة / الوجه</string>
+    <string name="auth_firebase_note">تسجيل الدخول السحابي بـ Google وإشعارات FCM وذكاء Gemini تتطلب تفعيل Firebase. الخزنة المحلية Room وKeystore مفعّلة.</string>
+
+    <!-- Dashboard -->
+    <string name="dash_hero_title">مركز التحكم</string>
+    <string name="dash_armed">النظام مفعّل</string>
+    <string name="dash_snoozed">التنبيهات مؤجلة</string>
+    <string name="dash_total_cameras">إجمالي الكاميرات</string>
+    <string name="dash_online_cameras">المتصلة</string>
+    <string name="dash_offline_cameras">غير المتصلة</string>
+    <string name="dash_today_events">أحداث اليوم</string>
+    <string name="dash_check_all">فحص الكل</string>
+    <string name="dash_quick_actions">إجراءات سريعة</string>
+    <string name="dash_scan_qr">مسح QR</string>
+    <string name="dash_wifi_scan">بحث Wi-Fi</string>
+    <string name="dash_manual_add">إضافة يدوية</string>
+    <string name="dash_system_network">حالة النظام والشبكة</string>
+    <string name="dash_recent_cameras">الكاميرات المضافة</string>
+    <string name="dash_recent_recordings">آخر التسجيلات واللقطات</string>
+    <string name="dash_recent_alerts">آخر التنبيهات</string>
+    <string name="dash_no_cameras_title">لا توجد كاميرات مضافة بعد</string>
+    <string name="dash_no_cameras_body">امسح رمز QR أو ابحث تلقائياً عن كاميرات ONVIF على شبكة Wi-Fi أو أضف بث RTSP / DVR / NVR يدوياً. لا يتم عرض أي كاميرات وهمية.</string>
+    <string name="dash_no_recordings">لا توجد تسجيلات أو لقطات محفوظة بعد.</string>
+    <string name="dash_no_alerts">لا توجد تنبيهات حركة أو اتصال مسجلة بعد.</string>
+    <string name="dash_view_all">عرض الكل</string>
+    <string name="dash_vpn_protected">مشفر عبر VPN</string>
+    <string name="dash_direct_lan">شبكة محلية</string>
+
+    <!-- Add Camera -->
+    <string name="add_tab_qr">رمز QR</string>
+    <string name="add_tab_discover">بحث Wi-Fi</string>
+    <string name="add_tab_manual">إضافة يدوية</string>
+    <string name="add_qr_hint">وجّه الكاميرا نحو رمز QR يحتوي على رابط RTSP أو رمز مشاركة Smart Cam Pro.</string>
+    <string name="add_qr_pick_image">استيراد صورة QR</string>
+    <string name="add_qr_grant_camera">تفعيل ماسح الكاميرا</string>
+    <string name="add_discover_start">بدء البحث عن كاميرات ONVIF</string>
+    <string name="add_discover_scanning">جارٍ البحث على الشبكة (239.255.255.250:3702)…</string>
+    <string name="add_discover_use">إعداد</string>
+    <string name="add_field_name">اسم الكاميرا</string>
+    <string name="add_field_location">الموقع / المنطقة (اختياري)</string>
+    <string name="add_field_brand">الشركة المصنّعة</string>
+    <string name="add_field_device_type">نوع الجهاز</string>
+    <string name="add_field_protocol">البروتوكول</string>
+    <string name="add_field_host">عنوان IP أو المضيف</string>
+    <string name="add_field_port">منفذ البث</string>
+    <string name="add_field_onvif_port">منفذ ONVIF</string>
+    <string name="add_field_channel">رقم القناة (DVR / NVR)</string>
+    <string name="add_field_main_path">مسار البث الرئيسي (HD)</string>
+    <string name="add_field_sub_path">مسار البث الفرعي (SD)</string>
+    <string name="add_field_onvif_path">مسار خدمة ONVIF PTZ</string>
+    <string name="add_field_profile">رمز ملف ONVIF</string>
+    <string name="add_field_user">اسم مستخدم الكاميرا</string>
+    <string name="add_field_pass">كلمة مرور الكاميرا (تشفير AES-256)</string>
+    <string name="add_field_remote">رابط الاتصال عن بُعد VPN / Relay (اختياري)</string>
+    <string name="add_opt_ptz">تدعم تحريك PTZ</string>
+    <string name="add_opt_zoom">تدعم التكبير البصري</string>
+    <string name="add_opt_audio">تدعم الصوت</string>
+    <string name="add_opt_tls">تفضيل التشفير TLS (RTSPS/HTTPS)</string>
+    <string name="add_opt_auth_confirm">أؤكد امتلاكي للكاميرا أو حصولي على إذن صريح وبيانات اعتماد صحيحة للوصول إليها.</string>
+    <string name="add_test_connection">اختبار الاتصال</string>
+    <string name="add_save_camera">حفظ الكاميرا بأمان</string>
+
+    <!-- Live & PTZ -->
+    <string name="live_grid_1">1</string>
+    <string name="live_grid_4">4</string>
+    <string name="live_grid_9">9</string>
+    <string name="live_grid_16">16</string>
+    <string name="live_quality_sub">فرعي SD</string>
+    <string name="live_quality_balanced">متوازن</string>
+    <string name="live_quality_main">عالي HD</string>
+    <string name="live_fullscreen">ملء الشاشة</string>
+    <string name="live_rotate">تدوير</string>
+    <string name="live_snapshot">التقاط صورة</string>
+    <string name="live_record">تسجيل</string>
+    <string name="live_stop_record">إيقاف</string>
+    <string name="live_mute">كتم</string>
+    <string name="live_unmute">صوت</string>
+    <string name="live_zoom_hint">اسحب بإصبعين للتكبير 1x–5x • نقرتان لإعادة الضبط</string>
+    <string name="ptz_title">التحكم بالكاميرا ONVIF PTZ</string>
+    <string name="ptz_speed">سرعة التحريك</string>
+    <string name="ptz_optical_zoom">التكبير البصري</string>
+    <string name="ptz_presets">نقاط المراقبة المفضلة</string>
+    <string name="ptz_save_preset">حفظ النقطة</string>
+    <string name="ptz_motion_watch">اكتشاف الحركة المباشر</string>
+    <string name="ptz_not_supported">ميزة PTZ غير مفعلة لهذه الكاميرا. فعّلها من الإعدادات إذا كانت الكاميرا تدعم ONVIF PTZ.</string>
+
+    <!-- Archive -->
+    <string name="archive_title">التسجيلات والأرشيف</string>
+    <string name="archive_timeline">الجدول الزمني (24 ساعة)</string>
+    <string name="archive_filter_all">الكل</string>
+    <string name="archive_filter_manual">يدوي</string>
+    <string name="archive_filter_motion">حركة</string>
+    <string name="archive_filter_continuous">مستمر</string>
+    <string name="archive_filter_snapshot">لقطات</string>
+    <string name="archive_cleanup">تنظيف القديم</string>
+    <string name="archive_storage">التخزين المحلي</string>
+    <string name="archive_speed">السرعة</string>
+    <string name="archive_empty">لا توجد تسجيلات مطابقة للبحث. التقط صوراً مباشرة أو ابدأ التسجيل من شاشة المراقبة.</string>
+
+    <!-- Events & AI -->
+    <string name="events_title">التنبيهات والذكاء الاصطناعي</string>
+    <string name="events_ack_all">قراءة الكل</string>
+    <string name="events_false_alarm">إنذار خاطئ</string>
+    <string name="events_analyze_photo">تحليل لقطة (AI)</string>
+    <string name="events_ai_notice_title">خدمة Firebase AI Logic غير مفعّلة</string>
+    <string name="events_ai_notice_body">يعمل اكتشاف الحركة محلياً على الجهاز بشكل حقيقي. أما تصنيف الأشخاص والمركبات السحابي عبر Gemini فيعرض حالياً عينات تجريبية موضّحة لعدم تفعيل Firebase.</string>
+    <string name="events_motion_tester">مختبر اكتشاف الحركة المحلي</string>
+    <string name="events_snooze_alerts">إيقاف مؤقت للتنبيهات</string>
+    <string name="events_resume_alerts">استئناف التنبيهات</string>
+    <string name="events_test_notification">إرسال تنبيه تجريبي</string>
+
+    <!-- Remote Access -->
+    <string name="remote_title">الاتصال عن بُعد وVPN</string>
+    <string name="remote_subtitle">شاهد كاميراتك خارج المنزل أو العمل عبر شبكة VPN أو خادم وسيط مشفر دون كشف منافذ الكاميرات مباشرة للإنترنت.</string>
+    <string name="remote_add_gateway">إضافة بوابة</string>
+    <string name="remote_checklist_title">قائمة أمان الاتصال عن بُعد</string>
+
+    <!-- Security & Users -->
+    <string name="security_title">الأمان والخصوصية</string>
+    <string name="security_pin_title">قفل التطبيق برمز PIN والبصمة</string>
+    <string name="security_users_title">المستخدمون وصلاحيات الوصول</string>
+    <string name="security_add_user">إضافة مستخدم</string>
+    <string name="security_share_title">مشاركة الكاميرات المصرح بها</string>
+    <string name="security_keystore_title">خزنة Android Keystore</string>
+    <string name="security_audit_title">سجل التدقيق الأمني</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">المظهر واللغة</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_theme">الوضع</string>
+    <string name="settings_theme_dark">ليلي</string>
+    <string name="settings_theme_light">نهاري</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_video">الفيديو وجودة البث</string>
+    <string name="settings_audio">الصوت</string>
+    <string name="settings_recording">التسجيل والاحتفاظ</string>
+    <string name="settings_notifications">الإشعارات الذكية والجدول</string>
+    <string name="settings_privacy">الخصوصية والرفع الخارجي</string>
+    <string name="settings_backup">النسخ الاحتياطي المشفر والاستعادة</string>
+    <string name="settings_export">تصدير نسخة</string>
+    <string name="settings_import">استعادة نسخة</string>
+    <string name="settings_about">حول Smart Cam Pro</string>
+</resources>

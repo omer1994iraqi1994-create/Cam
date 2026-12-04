@@ -1,0 +1,6 @@
+{
+  "name": "Smart Cam Pro",
+  "description": "Professional Android CCTV & IP camera monitoring app supporting ONVIF discovery, RTSP live multi-view streaming, PTZ control, secure Keystore credentials, recordings archive, AI event classification, and cloud account sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

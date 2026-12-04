@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Cam Pro</string>
+    <string name="app_tagline">Enterprise IP Camera &amp; NVR Command</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Overview</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_archive">Archive</string>
+    <string name="nav_events">Alerts</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_add_camera">Add Camera</string>
+    <string name="nav_remote">Remote Access</string>
+    <string name="nav_security">Security &amp; Users</string>
+    <string name="nav_camera_control">Camera Control</string>
+
+    <!-- Common -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_share">Share</string>
+    <string name="action_back">Back</string>
+    <string name="action_add">Add</string>
+    <string name="action_test">Test</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_lock_now">Lock App</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_unknown">Unchecked</string>
+    <string name="status_auth_error">Auth Error</string>
+    <string name="status_live">LIVE</string>
+    <string name="status_rec">REC</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_operator">Operator</string>
+    <string name="role_viewer">Viewer</string>
+
+    <!-- Auth & Lock -->
+    <string name="auth_setup_title">Initialize Secure Vault</string>
+    <string name="auth_setup_subtitle">Create your local administrator account to protect camera credentials with Android Keystore AES-256-GCM encryption.</string>
+    <string name="auth_login_title">Secure Sign In</string>
+    <string name="auth_login_subtitle">Enter your authorized local account credentials.</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_display_name">Full Name</string>
+    <string name="auth_password">Password (min 6 chars)</string>
+    <string name="auth_create_admin">Create Admin Account</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_lock_title">Smart Cam Pro Locked</string>
+    <string name="auth_lock_subtitle">Enter your PIN or authenticate with biometrics.</string>
+    <string name="auth_use_biometric">Use Fingerprint / Face</string>
+    <string name="auth_firebase_note">Cloud Google Sign-In, FCM push, and Gemini AI require enabling Firebase. Local Room &amp; Keystore vault is active.</string>
+
+    <!-- Dashboard -->
+    <string name="dash_hero_title">Command Center</string>
+    <string name="dash_armed">System Armed</string>
+    <string name="dash_snoozed">Alerts Snoozed</string>
+    <string name="dash_total_cameras">Total Cameras</string>
+    <string name="dash_online_cameras">Online</string>
+    <string name="dash_offline_cameras">Offline</string>
+    <string name="dash_today_events">Today\'s Events</string>
+    <string name="dash_check_all">Check All</string>
+    <string name="dash_quick_actions">Quick Actions</string>
+    <string name="dash_scan_qr">Scan QR</string>
+    <string name="dash_wifi_scan">Wi-Fi Scan</string>
+    <string name="dash_manual_add">Manual Add</string>
+    <string name="dash_system_network">System &amp; Network</string>
+    <string name="dash_recent_cameras">Connected Devices</string>
+    <string name="dash_recent_recordings">Recent Captures</string>
+    <string name="dash_recent_alerts">Recent Alerts</string>
+    <string name="dash_no_cameras_title">No Cameras Linked Yet</string>
+    <string name="dash_no_cameras_body">Scan a camera QR code, run automatic ONVIF Wi-Fi discovery, or add an RTSP/DVR/NVR stream manually. No fake demo cameras are shown.</string>
+    <string name="dash_no_recordings">No snapshots or recordings saved yet.</string>
+    <string name="dash_no_alerts">No motion or connection alerts logged yet.</string>
+    <string name="dash_view_all">View All</string>
+    <string name="dash_vpn_protected">VPN Encrypted</string>
+    <string name="dash_direct_lan">Local Network</string>
+
+    <!-- Add Camera -->
+    <string name="add_tab_qr">QR Code</string>
+    <string name="add_tab_discover">Wi-Fi Scan</string>
+    <string name="add_tab_manual">Manual</string>
+    <string name="add_qr_hint">Point at an RTSP URI QR or Smart Cam Pro share QR.</string>
+    <string name="add_qr_pick_image">Import QR Image</string>
+    <string name="add_qr_grant_camera">Enable Camera Scanner</string>
+    <string name="add_discover_start">Start ONVIF Discovery</string>
+    <string name="add_discover_scanning">Scanning Wi-Fi multicast (239.255.255.250:3702)…</string>
+    <string name="add_discover_use">Configure</string>
+    <string name="add_field_name">Camera Name</string>
+    <string name="add_field_location">Zone / Location (optional)</string>
+    <string name="add_field_brand">Brand / Vendor</string>
+    <string name="add_field_device_type">Device Type</string>
+    <string name="add_field_protocol">Protocol</string>
+    <string name="add_field_host">IP Address or Hostname</string>
+    <string name="add_field_port">Stream Port</string>
+    <string name="add_field_onvif_port">ONVIF Port</string>
+    <string name="add_field_channel">DVR / NVR Channel</string>
+    <string name="add_field_main_path">Main Stream Path (HD)</string>
+    <string name="add_field_sub_path">Sub Stream Path (SD)</string>
+    <string name="add_field_onvif_path">ONVIF PTZ Service Path</string>
+    <string name="add_field_profile">ONVIF Profile Token</string>
+    <string name="add_field_user">Camera Username</string>
+    <string name="add_field_pass">Camera Password (AES-256 encrypted)</string>
+    <string name="add_field_remote">Remote VPN / Relay URL (optional)</string>
+    <string name="add_opt_ptz">Supports PTZ Pan/Tilt</string>
+    <string name="add_opt_zoom">Supports Optical Zoom</string>
+    <string name="add_opt_audio">Supports Audio Stream</string>
+    <string name="add_opt_tls">Prefer TLS Encryption (RTSPS/HTTPS)</string>
+    <string name="add_opt_auth_confirm">I confirm I own or have explicit authorization and valid credentials to connect to this camera.</string>
+    <string name="add_test_connection">Test Connection</string>
+    <string name="add_save_camera">Save Camera Securely</string>
+
+    <!-- Live & PTZ -->
+    <string name="live_grid_1">1</string>
+    <string name="live_grid_4">4</string>
+    <string name="live_grid_9">9</string>
+    <string name="live_grid_16">16</string>
+    <string name="live_quality_sub">SD / Sub</string>
+    <string name="live_quality_balanced">Balanced</string>
+    <string name="live_quality_main">HD / Main</string>
+    <string name="live_fullscreen">Fullscreen</string>
+    <string name="live_rotate">Rotate</string>
+    <string name="live_snapshot">Snapshot</string>
+    <string name="live_record">Record</string>
+    <string name="live_stop_record">Stop Rec</string>
+    <string name="live_mute">Mute</string>
+    <string name="live_unmute">Audio On</string>
+    <string name="live_zoom_hint">Pinch to zoom 1x–5x • Double-tap reset</string>
+    <string name="ptz_title">ONVIF PTZ Control</string>
+    <string name="ptz_speed">Motor Speed</string>
+    <string name="ptz_optical_zoom">Optical Zoom</string>
+    <string name="ptz_presets">Favorite Presets</string>
+    <string name="ptz_save_preset">Save Position</string>
+    <string name="ptz_motion_watch">Live Motion Detection</string>
+    <string name="ptz_not_supported">PTZ is disabled for this camera. Enable in camera settings if your hardware supports ONVIF PTZ.</string>
+
+    <!-- Archive -->
+    <string name="archive_title">Recordings &amp; Archive</string>
+    <string name="archive_timeline">24-Hour Timeline</string>
+    <string name="archive_filter_all">All</string>
+    <string name="archive_filter_manual">Manual</string>
+    <string name="archive_filter_motion">Motion</string>
+    <string name="archive_filter_continuous">Continuous</string>
+    <string name="archive_filter_snapshot">Snapshots</string>
+    <string name="archive_cleanup">Clean Old</string>
+    <string name="archive_storage">Local Storage</string>
+    <string name="archive_speed">Speed</string>
+    <string name="archive_empty">No recordings match your filters. Capture live snapshots or start manual/motion recording from Live View.</string>
+
+    <!-- Events & AI -->
+    <string name="events_title">Smart Alerts &amp; AI</string>
+    <string name="events_ack_all">Mark All Read</string>
+    <string name="events_false_alarm">False Alarm</string>
+    <string name="events_analyze_photo">Analyze Snapshot (AI)</string>
+    <string name="events_ai_notice_title">Firebase AI Logic Not Connected</string>
+    <string name="events_ai_notice_body">On-device luminance motion detection runs natively. Cloud Gemini person &amp; vehicle recognition currently returns clearly labeled placeholder samples because Firebase setup was declined.</string>
+    <string name="events_motion_tester">On-Device Motion Lab</string>
+    <string name="events_snooze_alerts">Snooze Alerts</string>
+    <string name="events_resume_alerts">Resume Alerts</string>
+    <string name="events_test_notification">Send Test Alert</string>
+
+    <!-- Remote Access -->
+    <string name="remote_title">Remote Access &amp; VPN</string>
+    <string name="remote_subtitle">Access cameras outside home or work through encrypted VPN or relay tunnels without exposing camera ports directly to the public internet.</string>
+    <string name="remote_add_gateway">Add Gateway</string>
+    <string name="remote_checklist_title">Zero-Exposure Security Checklist</string>
+
+    <!-- Security & Users -->
+    <string name="security_title">Security &amp; Privacy</string>
+    <string name="security_pin_title">PIN &amp; Biometric App Lock</string>
+    <string name="security_users_title">Users &amp; Role Permissions</string>
+    <string name="security_add_user">Add User</string>
+    <string name="security_share_title">Authorized Camera Sharing</string>
+    <string name="security_keystore_title">Android Keystore Vault</string>
+    <string name="security_audit_title">Security Audit Log</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance &amp; Language</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_video">Video &amp; Streaming</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_recording">Recording &amp; Retention</string>
+    <string name="settings_notifications">Smart Notifications &amp; Schedule</string>
+    <string name="settings_privacy">Privacy &amp; External Upload</string>
+    <string name="settings_backup">Encrypted Backup &amp; Restore</string>
+    <string name="settings_export">Export Backup</string>
+    <string name="settings_import">Restore Backup</string>
+    <string name="settings_about">About Smart Cam Pro</string>
+</resources>
