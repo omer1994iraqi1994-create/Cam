@@ -42,7 +42,8 @@ fun LiveMonitorScreen(
     onToggleFullscreen: () -> Unit,
     onToggleOrientation: () -> Unit,
     onOpenCameraControl: (Long) -> Unit,
-    onAddCamera: () -> Unit
+    onAddCamera: () -> Unit,
+    onOpenBarcodeLink: () -> Unit
 ) {
     val cameras by viewModel.visibleCameras.collectAsStateWithLifecycle()
     val gridCount by viewModel.gridCount.collectAsStateWithLifecycle()
@@ -118,6 +119,16 @@ fun LiveMonitorScreen(
                             Icon(
                                 imageVector = Icons.Filled.Fullscreen,
                                 contentDescription = stringResource(R.string.live_fullscreen)
+                            )
+                        }
+                        IconButton(
+                            onClick = onOpenBarcodeLink,
+                            modifier = Modifier.testTag("live_barcode_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.QrCodeScanner,
+                                contentDescription = stringResource(R.string.nav_barcode_link),
+                                tint = MaterialTheme.colorScheme.secondary
                             )
                         }
                         if (viewModel.canCurrentUserManageCameras()) {

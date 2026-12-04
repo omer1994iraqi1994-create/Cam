@@ -196,4 +196,28 @@
     <string name="settings_export">تصدير نسخة</string>
     <string name="settings_import">استعادة نسخة</string>
     <string name="settings_about">حول Smart Cam Pro</string>
+
+    <!-- Barcode Link Hub -->
+    <string name="nav_barcode_link">الربط بالباركود</string>
+    <string name="barcode_hero_title">ربط الجهاز بالكاميرات عبر الباركود</string>
+    <string name="barcode_hero_subtitle">امسح باركود الكاميرا أو جهاز DVR/NVR (ثنائي QR أو خطي 1D) أو اربط هاتفاً آخر بجميع كاميراتك بمسحة واحدة.</string>
+    <string name="barcode_tab_scan">مسح باركود</string>
+    <string name="barcode_tab_pair">توليد باركود</string>
+    <string name="barcode_tab_guide">الأنواع والسجل</string>
+    <string name="barcode_scan_permission_hint">فعّل الكاميرا لمسح الباركود الخطي (CODE 128/39 وEAN) والثنائي (QR وDataMatrix وPDF417) الموجود على الكاميرا أو العلبة أو هاتف آخر.</string>
+    <string name="barcode_toggle_torch">تشغيل/إيقاف الفلاش</string>
+    <string name="barcode_toggle_frame">تبديل إطار 1D/2D</string>
+    <string name="barcode_rescan">مسح باركود آخر</string>
+    <string name="barcode_connect_now">ربط وفتح البث المباشر</string>
+    <string name="barcode_connect_all">ربط الكاميرات المحددة</string>
+    <string name="barcode_sticker_detected">تم قراءة ملصق/باركود الجهاز</string>
+    <string name="barcode_find_on_wifi">ابحث عن IP تلقائياً (Wi-Fi)</string>
+    <string name="barcode_channels_count">عدد قنوات DVR / NVR للربط</string>
+    <string name="barcode_generate_title">ربط هاتف آخر بكاميراتك</string>
+    <string name="barcode_generate_subtitle">اختر كاميرا واحدة أو كل الكاميرات لتوليد باركود ربط سريع.</string>
+    <string name="barcode_generate_btn">توليد باركود الربط</string>
+    <string name="barcode_share_qr_btn">مشاركة صورة الباركود</string>
+    <string name="barcode_encrypted_mode">تشفير الباركود بكلمة مرور (AES-256-GCM)</string>
+    <string name="barcode_decrypt_title">باركود ربط مشفر</string>
+    <string name="barcode_decrypt_btn">فك التشفير وعرض الكاميرات</string>
 </resources>

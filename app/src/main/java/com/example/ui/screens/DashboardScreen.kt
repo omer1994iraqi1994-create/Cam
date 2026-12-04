@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -52,6 +53,7 @@ fun DashboardScreen(
     onNavigateArchive: () -> Unit,
     onNavigateEvents: () -> Unit,
     onNavigateAddCamera: (tab: Int) -> Unit,
+    onNavigateBarcodeLink: () -> Unit,
     onNavigateCameraControl: (cameraId: Long) -> Unit,
     onNavigateRemote: () -> Unit,
     onNavigateSecurity: () -> Unit
@@ -328,21 +330,106 @@ fun DashboardScreen(
             }
         }
 
+        // ---- Featured Section: Link Device to Cameras via Barcode ----
+        item {
+            GlassCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("dashboard_barcode_card"),
+                shape = RoundedCornerShape(22.dp),
+                contentPadding = PaddingValues(16.dp),
+                accentBorder = MaterialTheme.colorScheme.secondary,
+                onClick = onNavigateBarcodeLink
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(54.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.32f),
+                                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.24f)
+                                    )
+                                )
+                            )
+                            .border(
+                                1.dp,
+                                MaterialTheme.colorScheme.secondary.copy(alpha = 0.6f),
+                                RoundedCornerShape(16.dp)
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.QrCodeScanner,
+                            contentDescription = stringResource(R.string.barcode_hero_title),
+                            tint = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.barcode_hero_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            MonospaceBadge(text = "1D+2D", color = MaterialTheme.colorScheme.secondary)
+                        }
+                        Text(
+                            text = stringResource(R.string.barcode_hero_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = stringResource(R.string.nav_barcode_link),
+                            tint = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+        }
+
         // ---- Quick Actions ----
         item {
             SectionHeader(title = stringResource(R.string.dash_quick_actions))
             Spacer(Modifier.height(6.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                item {
+                    QuickActionPill(
+                        label = stringResource(R.string.nav_barcode_link),
+                        icon = Icons.Filled.QrCodeScanner,
+                        accent = MaterialTheme.colorScheme.secondary,
+                        tag = "quick_action_qr",
+                        onClick = onNavigateBarcodeLink
+                    )
+                }
                 if (canManage) {
-                    item {
-                        QuickActionPill(
-                            label = stringResource(R.string.dash_scan_qr),
-                            icon = Icons.Filled.QrCodeScanner,
-                            accent = MaterialTheme.colorScheme.secondary,
-                            tag = "quick_action_qr",
-                            onClick = { onNavigateAddCamera(0) }
-                        )
-                    }
                     item {
                         QuickActionPill(
                             label = stringResource(R.string.dash_wifi_scan),

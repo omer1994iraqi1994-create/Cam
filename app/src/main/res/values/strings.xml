@@ -196,4 +196,28 @@
     <string name="settings_export">Export Backup</string>
     <string name="settings_import">Restore Backup</string>
     <string name="settings_about">About Smart Cam Pro</string>
+
+    <!-- Barcode Link Hub -->
+    <string name="nav_barcode_link">Barcode Link</string>
+    <string name="barcode_hero_title">Link Device via Barcode</string>
+    <string name="barcode_hero_subtitle">Scan any 1D/2D camera, DVR, or NVR barcode sticker or pair all your cameras to another phone in one scan.</string>
+    <string name="barcode_tab_scan">Scan Barcode</string>
+    <string name="barcode_tab_pair">Generate QR</string>
+    <string name="barcode_tab_guide">Formats &amp; Log</string>
+    <string name="barcode_scan_permission_hint">Enable camera access to scan 1D linear barcodes (CODE 128/39, EAN) and 2D codes (QR, DataMatrix, PDF417) on cameras, boxes, or another phone.</string>
+    <string name="barcode_toggle_torch">Toggle flashlight</string>
+    <string name="barcode_toggle_frame">Switch 1D/2D frame</string>
+    <string name="barcode_rescan">Scan Another</string>
+    <string name="barcode_connect_now">Link &amp; Open Live</string>
+    <string name="barcode_connect_all">Link Selected Cameras</string>
+    <string name="barcode_sticker_detected">Hardware Barcode Sticker Detected</string>
+    <string name="barcode_find_on_wifi">Locate on Wi-Fi (ONVIF)</string>
+    <string name="barcode_channels_count">DVR / NVR Channels to Link</string>
+    <string name="barcode_generate_title">Link Another Phone to Your Cameras</string>
+    <string name="barcode_generate_subtitle">Select one or more cameras to build a scannable pairing QR code.</string>
+    <string name="barcode_generate_btn">Generate Pairing Barcode</string>
+    <string name="barcode_share_qr_btn">Share Barcode Image</string>
+    <string name="barcode_encrypted_mode">Encrypt with Passphrase (AES-256-GCM)</string>
+    <string name="barcode_decrypt_title">Encrypted Pairing Barcode</string>
+    <string name="barcode_decrypt_btn">Unlock &amp; Preview Cameras</string>
 </resources>

@@ -36,7 +36,8 @@ fun SettingsScreen(
     viewModel: SmartCamViewModel,
     onOpenSecurity: () -> Unit,
     onOpenRemote: () -> Unit,
-    onOpenAddCamera: () -> Unit
+    onOpenAddCamera: () -> Unit,
+    onOpenBarcodeLink: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -129,26 +130,56 @@ fun SettingsScreen(
             }
         }
 
-        // ---- Shortcuts: Manage Cameras & Remote VPN ----
+        // ---- Shortcuts: Barcode Link, Manage Cameras & Remote VPN ----
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 GlassCard(
-                    modifier = Modifier.weight(1f),
-                    onClick = onOpenAddCamera,
+                    modifier = Modifier.fillMaxWidth().testTag("settings_barcode_card"),
+                    onClick = onOpenBarcodeLink,
+                    accentBorder = MaterialTheme.colorScheme.secondary,
                     contentPadding = PaddingValues(14.dp)
                 ) {
-                    Icon(Icons.Filled.AddAPhoto, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.height(6.dp))
-                    Text(stringResource(R.string.nav_add_camera), style = MaterialTheme.typography.titleSmall)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.Filled.QrCodeScanner,
+                            contentDescription = stringResource(R.string.nav_barcode_link),
+                            tint = MaterialTheme.colorScheme.secondary
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.barcode_hero_title), style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = stringResource(R.string.barcode_hero_subtitle),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2
+                            )
+                        }
+                        MonospaceBadge(text = "1D+2D")
+                    }
                 }
-                GlassCard(
-                    modifier = Modifier.weight(1f),
-                    onClick = onOpenRemote,
-                    contentPadding = PaddingValues(14.dp)
-                ) {
-                    Icon(Icons.Filled.VpnLock, contentDescription = null, tint = glass.vpn)
-                    Spacer(Modifier.height(6.dp))
-                    Text(stringResource(R.string.nav_remote), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    GlassCard(
+                        modifier = Modifier.weight(1f),
+                        onClick = onOpenAddCamera,
+                        contentPadding = PaddingValues(14.dp)
+                    ) {
+                        Icon(Icons.Filled.AddAPhoto, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.height(6.dp))
+                        Text(stringResource(R.string.nav_add_camera), style = MaterialTheme.typography.titleSmall)
+                    }
+                    GlassCard(
+                        modifier = Modifier.weight(1f),
+                        onClick = onOpenRemote,
+                        contentPadding = PaddingValues(14.dp)
+                    ) {
+                        Icon(Icons.Filled.VpnLock, contentDescription = null, tint = glass.vpn)
+                        Spacer(Modifier.height(6.dp))
+                        Text(stringResource(R.string.nav_remote), style = MaterialTheme.typography.titleSmall)
+                    }
                 }
             }
         }

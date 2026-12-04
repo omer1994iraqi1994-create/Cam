@@ -365,6 +365,7 @@ private fun SmartCamMainShell(
                                 onNavigateArchive = { navController.navigate(Routes.ARCHIVE) },
                                 onNavigateEvents = { navController.navigate(Routes.EVENTS) },
                                 onNavigateAddCamera = { tab -> navController.navigate(Routes.addCamera(tab = tab)) },
+                                onNavigateBarcodeLink = { navController.navigate(Routes.BARCODE_LINK) },
                                 onNavigateCameraControl = { id -> navController.navigate(Routes.cameraControl(id)) },
                                 onNavigateRemote = { navController.navigate(Routes.REMOTE_ACCESS) },
                                 onNavigateSecurity = { navController.navigate(Routes.SECURITY_USERS) }
@@ -385,6 +386,10 @@ private fun SmartCamMainShell(
                                 onAddCamera = {
                                     onResetFullscreen()
                                     navController.navigate(Routes.addCamera(tab = 2))
+                                },
+                                onOpenBarcodeLink = {
+                                    onResetFullscreen()
+                                    navController.navigate(Routes.BARCODE_LINK)
                                 }
                             )
                         }
@@ -402,7 +407,8 @@ private fun SmartCamMainShell(
                                 viewModel = viewModel,
                                 onOpenSecurity = { navController.navigate(Routes.SECURITY_USERS) },
                                 onOpenRemote = { navController.navigate(Routes.REMOTE_ACCESS) },
-                                onOpenAddCamera = { navController.navigate(Routes.addCamera(tab = 2)) }
+                                onOpenAddCamera = { navController.navigate(Routes.addCamera(tab = 2)) },
+                                onOpenBarcodeLink = { navController.navigate(Routes.BARCODE_LINK) }
                             )
                         }
 
@@ -465,6 +471,23 @@ private fun SmartCamMainShell(
                             SecurityUsersScreen(
                                 viewModel = viewModel,
                                 canUseBiometric = canUseBiometric,
+                                onBack = { navController.popBackStack() }
+                            )
+                        }
+
+                        composable(Routes.BARCODE_LINK) {
+                            BarcodeLinkScreen(
+                                viewModel = viewModel,
+                                onLinkedSingle = { savedId ->
+                                    navController.popBackStack()
+                                    navController.navigate(Routes.cameraControl(savedId))
+                                },
+                                onLinkedMultiple = {
+                                    navController.navigate(Routes.LIVE) {
+                                        popUpTo(Routes.DASHBOARD) { saveState = true }
+                                        launchSingleTop = true
+                                    }
+                                },
                                 onBack = { navController.popBackStack() }
                             )
                         }

@@ -14,6 +14,9 @@ import com.example.core.network.NetworkTelemetry
 import com.example.core.network.OnvifCommandResult
 import com.example.core.network.TransportKind
 import com.example.core.notifications.AlertNotificationManager
+import com.example.core.security.BarcodeParseResult
+import com.example.core.security.InputValidator
+import com.example.core.security.ParsedCameraQr
 import com.example.data.local.*
 import com.example.data.preferences.AppLanguage
 import com.example.data.preferences.AppSettings
@@ -37,6 +40,14 @@ data class SmartCamUiMessage(
     val id: Long = System.currentTimeMillis(),
     val text: String,
     val isError: Boolean = false
+)
+
+data class ScannedBarcodeEntry(
+    val id: Long = System.currentTimeMillis(),
+    val format: String,
+    val summary: String,
+    val raw: String,
+    val timestampMs: Long = System.currentTimeMillis()
 )
 
 class SmartCamViewModel(
@@ -169,6 +180,9 @@ class SmartCamViewModel(
 
     private val _snackbarMessage = MutableStateFlow<SmartCamUiMessage?>(null)
     val snackbarMessage: StateFlow<SmartCamUiMessage?> = _snackbarMessage.asStateFlow()
+
+    private val _barcodeHistory = MutableStateFlow<List<ScannedBarcodeEntry>>(emptyList())
+    val barcodeHistory: StateFlow<List<ScannedBarcodeEntry>> = _barcodeHistory.asStateFlow()
 
     init {
         container.networkMonitor.start()
@@ -1035,6 +1049,336 @@ class SmartCamViewModel(
     fun clearAuditLogs() = viewModelScope.launch { repo.clearAuditLogs() }
 
     fun refreshNetwork() = container.networkMonitor.refresh()
+
+    // ---- 1D/2D Barcode & QR Device Linking ----
+
+    fun showUserMessage(text: String, isError: Boolean = false) {
+        postMessage(text, isError)
+    }
+
+    fun recordScannedBarcode(raw: String, format: String) {
+        val trimmed = raw.trim()
+        if (trimmed.isBlank()) return
+        val safeSummary = when (val parsed = InputValidator.parseAnyBarcode(trimmed, format).getOrNull()) {
+            is BarcodeParseResult.SingleCamera -> {
+                val c = parsed.camera
+                "${c.name.ifBlank { c.host }} (${c.host}:${c.port})"
+            }
+            is BarcodeParseResult.MultiCameraBundle -> {
+                "${parsed.bundleLabel} • ${parsed.cameras.size} cam(s)"
+            }
+            is BarcodeParseResult.EncryptedBundle -> {
+                if (isArabic()) "حزمة ربط مشفرة (AES-256-GCM)" else "Encrypted Pairing Bundle (AES-256-GCM)"
+            }
+            is BarcodeParseResult.HardwareSticker -> {
+                val s = parsed.sticker
+                listOf(s.brand, s.model, s.serialNumber).filter { it.isNotBlank() }.joinToString(" • ").take(72)
+            }
+            null -> InputValidator.redactUrlCredentials(trimmed).take(72)
+        }
+        val cleanFormat = format.ifBlank { "BARCODE" }
+        val existing = _barcodeHistory.value
+        val deduped = existing.filterNot { it.raw == trimmed }
+        val entry = ScannedBarcodeEntry(
+            id = System.nanoTime(),
+            format = cleanFormat,
+            summary = safeSummary.ifBlank { cleanFormat },
+            raw = trimmed,
+            timestampMs = System.currentTimeMillis()
+        )
+        _barcodeHistory.value = (listOf(entry) + deduped).take(15)
+    }
+
+    fun clearBarcodeHistory() {
+        _barcodeHistory.value = emptyList()
+    }
+
+    fun saveMultipleCamerasFromBarcode(
+        cameras: List<ParsedCameraQr>,
+        overrideUsername: String,
+        overridePassword: String,
+        authorizationConfirmed: Boolean,
+        onDone: (List<Long>) -> Unit
+    ) {
+        if (!canCurrentUserManageCameras()) {
+            postMessage(if (isArabic()) "ليس لديك صلاحية إدارة الكاميرات." else "Admin permission required.", true)
+            return
+        }
+        if (!authorizationConfirmed) {
+            postMessage(
+                if (isArabic()) "يرجى تأكيد امتلاك أو تخويل الوصول للكاميرات أولاً."
+                else "Please confirm you own or are authorized to link these cameras.",
+                true
+            )
+            return
+        }
+        if (cameras.isEmpty()) {
+            postMessage(if (isArabic()) "اختر كاميرا واحدة على الأقل." else "Select at least one camera.", true)
+            return
+        }
+        viewModelScope.launch {
+            val savedIds = mutableListOf<Long>()
+            val tested = _connectionTestResult.value
+            val userOverride = overrideUsername.trim()
+            val actor = actorName()
+            var lastErr: String? = null
+
+            for ((idx, item) in cameras.withIndex()) {
+                val brand = runCatching { CameraBrand.valueOf(item.brand.uppercase()) }.getOrDefault(CameraBrand.GENERIC)
+                val deviceType = runCatching { DeviceType.valueOf(item.deviceType.uppercase()) }.getOrDefault(DeviceType.IP_CAMERA)
+                val protocol = runCatching { StreamProtocol.valueOf(item.protocol.uppercase()) }.getOrDefault(StreamProtocol.RTSP)
+                val tpl = VendorTemplates.forBrand(brand, item.channel)
+                val initStatus = if (cameras.size == 1 && idx == 0 && tested != null) {
+                    when {
+                        tested.reachable && tested.authenticated -> CameraStatus.ONLINE
+                        tested.reachable && tested.statusCode == 401 -> CameraStatus.AUTH_ERROR
+                        else -> CameraStatus.OFFLINE
+                    }
+                } else {
+                    CameraStatus.UNKNOWN
+                }
+
+                val res = repo.saveCamera(
+                    existingId = null,
+                    name = item.name.ifBlank { "${brand.name} ${item.host}" },
+                    locationLabel = if (item.channel > 1) "CH ${item.channel}" else "",
+                    brand = brand,
+                    deviceType = deviceType,
+                    protocol = protocol,
+                    host = item.host,
+                    port = item.port,
+                    onvifPort = item.onvifPort.takeIf { it in 1..65535 } ?: tpl.defaultOnvifPort,
+                    onvifServicePath = tpl.onvifPtzPath,
+                    onvifProfileToken = tpl.defaultProfileToken,
+                    mainStreamPath = item.streamPath.ifBlank { tpl.mainStreamPath },
+                    subStreamPath = item.subStreamPath.ifBlank { tpl.subStreamPath },
+                    channelNumber = item.channel.coerceIn(1, 64),
+                    username = userOverride.ifBlank { item.username },
+                    rawPassword = overridePassword.ifEmpty { item.password },
+                    remoteUrl = item.remoteUrl,
+                    supportsPtz = item.supportsPtz,
+                    supportsOpticalZoom = item.supportsPtz,
+                    supportsAudio = item.supportsAudio,
+                    recordingMode = RecordingMode.MANUAL,
+                    preferTls = item.preferTls,
+                    authorizationConfirmed = true,
+                    actorName = actor,
+                    initialStatus = initStatus,
+                    initialLatencyMs = if (cameras.size == 1 && idx == 0) tested?.latencyMs ?: 0L else 0L
+                )
+                res.onSuccess { savedIds.add(it) }
+                    .onFailure { lastErr = it.message }
+            }
+
+            if (savedIds.isNotEmpty()) {
+                _connectionTestResult.value = null
+                postMessage(
+                    if (isArabic()) "تم ربط ${savedIds.size} كاميرا بنجاح وتشفير بياناتها."
+                    else "Linked ${savedIds.size} camera(s) securely."
+                )
+                onDone(savedIds)
+            } else {
+                postMessage(lastErr ?: if (isArabic()) "تعذر حفظ الكاميرات." else "Failed to link cameras.", true)
+            }
+        }
+    }
+
+    fun linkHardwareStickerCameras(
+        name: String,
+        brand: CameraBrand,
+        deviceType: DeviceType,
+        host: String,
+        port: Int,
+        onvifPort: Int,
+        channelCount: Int,
+        username: String,
+        password: String,
+        serialNote: String,
+        supportsPtz: Boolean,
+        preferTls: Boolean,
+        authorizationConfirmed: Boolean,
+        onDone: (List<Long>) -> Unit
+    ) {
+        if (!canCurrentUserManageCameras()) {
+            postMessage(if (isArabic()) "ليس لديك صلاحية إدارة الكاميرات." else "Admin permission required.", true)
+            return
+        }
+        val cleanHost = host.trim()
+        if (!InputValidator.isValidHost(cleanHost) || InputValidator.isLoopbackOrMetadataHost(cleanHost)) {
+            postMessage(
+                if (isArabic()) "أدخل عنوان IP محلي صحيح أو ابحث عبر Wi-Fi ONVIF أولاً."
+                else "Enter a valid local IP/hostname or locate the device via Wi-Fi ONVIF first.",
+                true
+            )
+            return
+        }
+        if (!authorizationConfirmed) {
+            postMessage(
+                if (isArabic()) "يرجى تأكيد التخويل قبل ربط الجهاز."
+                else "Please confirm authorization before linking.",
+                true
+            )
+            return
+        }
+        val count = if (deviceType == DeviceType.IP_CAMERA) 1 else channelCount.coerceIn(1, 16)
+        val baseName = name.trim().ifBlank { "${brand.name} ${if (count > 1) deviceType.name else cleanHost}" }
+        val cleanNote = serialNote.trim().take(64)
+        val protocol = if (preferTls) StreamProtocol.RTSPS else StreamProtocol.RTSP
+        val actor = actorName()
+        val tested = _connectionTestResult.value
+
+        viewModelScope.launch {
+            val savedIds = mutableListOf<Long>()
+            var lastErr: String? = null
+            for (ch in 1..count) {
+                val tpl = VendorTemplates.forBrand(brand, ch)
+                val camName = if (count == 1) baseName else "$baseName - CH$ch"
+                val loc = when {
+                    cleanNote.isNotBlank() && count > 1 -> "$cleanNote • CH$ch".take(64)
+                    cleanNote.isNotBlank() -> cleanNote
+                    count > 1 -> "CH$ch"
+                    else -> ""
+                }
+                val initStatus = if (ch == 1 && tested != null) {
+                    when {
+                        tested.reachable && tested.authenticated -> CameraStatus.ONLINE
+                        tested.reachable && tested.statusCode == 401 -> CameraStatus.AUTH_ERROR
+                        else -> CameraStatus.OFFLINE
+                    }
+                } else {
+                    CameraStatus.UNKNOWN
+                }
+                val res = repo.saveCamera(
+                    existingId = null,
+                    name = camName,
+                    locationLabel = loc,
+                    brand = brand,
+                    deviceType = deviceType,
+                    protocol = protocol,
+                    host = cleanHost,
+                    port = port.coerceIn(1, 65535),
+                    onvifPort = onvifPort.coerceIn(1, 65535),
+                    onvifServicePath = tpl.onvifPtzPath,
+                    onvifProfileToken = tpl.defaultProfileToken,
+                    mainStreamPath = tpl.mainStreamPath,
+                    subStreamPath = tpl.subStreamPath,
+                    channelNumber = ch,
+                    username = username.trim(),
+                    rawPassword = password,
+                    remoteUrl = "",
+                    supportsPtz = supportsPtz,
+                    supportsOpticalZoom = supportsPtz,
+                    supportsAudio = true,
+                    recordingMode = RecordingMode.MANUAL,
+                    preferTls = preferTls,
+                    authorizationConfirmed = true,
+                    actorName = actor,
+                    initialStatus = initStatus,
+                    initialLatencyMs = if (ch == 1) tested?.latencyMs ?: 0L else 0L
+                )
+                res.onSuccess { savedIds.add(it) }
+                    .onFailure { lastErr = it.message }
+            }
+            if (savedIds.isNotEmpty()) {
+                _connectionTestResult.value = null
+                postMessage(
+                    if (isArabic()) "تم ربط ${savedIds.size} قناة/كاميرا بنجاح."
+                    else "Linked ${savedIds.size} camera channel(s) securely."
+                )
+                onDone(savedIds)
+            } else {
+                postMessage(lastErr ?: if (isArabic()) "فشل ربط الجهاز." else "Failed to link device.", true)
+            }
+        }
+    }
+
+    suspend fun buildPairingQrPayload(
+        selectedCameraIds: Set<Long>,
+        label: String,
+        encryptPassphrase: String?,
+        includePasswords: Boolean
+    ): Result<String> = withContext(Dispatchers.Default) {
+        runCatching {
+            val selected = visibleCameras.value.filter { it.id in selectedCameraIds }
+            require(selected.isNotEmpty()) {
+                if (isArabic()) "اختر كاميرا واحدة على الأقل." else "Select at least one camera."
+            }
+            val passphrase = encryptPassphrase?.trim().orEmpty()
+            val shouldEncrypt = passphrase.isNotEmpty()
+            if (shouldEncrypt) {
+                require(passphrase.length >= 6) {
+                    if (isArabic()) "كلمة مرور التشفير يجب أن تكون 6 أحرف على الأقل."
+                    else "Encryption passphrase must be at least 6 characters."
+                }
+            }
+            // Security guard: NEVER embed raw passwords unless encrypted with AES-256-GCM passphrase
+            val allowSecrets = shouldEncrypt && includePasswords
+            val items = selected.map { cam ->
+                ParsedCameraQr(
+                    name = cam.name,
+                    brand = cam.brand.name,
+                    host = cam.host,
+                    port = cam.port,
+                    onvifPort = cam.onvifPort,
+                    protocol = cam.protocol.name,
+                    streamPath = cam.mainStreamPath,
+                    subStreamPath = cam.subStreamPath,
+                    username = cam.username,
+                    password = if (allowSecrets) repo.decryptCameraPassword(cam) else "",
+                    channel = cam.channelNumber,
+                    deviceType = cam.deviceType.name,
+                    supportsPtz = cam.supportsPtz,
+                    supportsAudio = cam.supportsAudio,
+                    preferTls = cam.preferTls,
+                    remoteUrl = cam.remoteUrl
+                )
+            }
+            val json = InputValidator.buildMultiCameraQrPayload(
+                label = label.trim().ifBlank { "Smart Cam Pro (${items.size})" },
+                cameras = items,
+                includePasswords = allowSecrets
+            )
+            if (shouldEncrypt) {
+                container.cryptoManager.encryptWithPassphrase(json, passphrase)
+            } else {
+                json
+            }
+        }
+    }
+
+    suspend fun decryptPairingQrEnvelope(
+        envelope: String,
+        passphrase: String
+    ): Result<BarcodeParseResult> = withContext(Dispatchers.Default) {
+        val decrypted = container.cryptoManager.decryptWithPassphrase(envelope, passphrase.trim())
+        decrypted.fold(
+            onSuccess = { json -> InputValidator.parseAnyBarcode(json, "QR_CODE") },
+            onFailure = {
+                Result.failure(
+                    IllegalArgumentException(
+                        if (isArabic()) "كلمة المرور غير صحيحة أو الباركود المشفر تالف."
+                        else "Incorrect passphrase or corrupted encrypted barcode."
+                    )
+                )
+            }
+        )
+    }
+
+    fun saveQrBitmapForShare(bitmap: Bitmap, label: String, onReady: (String) -> Unit) {
+        viewModelScope.launch {
+            val saved = container.snapshotStorage.saveSnapshot(
+                bitmap = bitmap,
+                cameraName = "qr_${label.ifBlank { "pair" }}",
+                exportToGallery = false
+            )
+            saved.onSuccess { file ->
+                refreshStorageUsage()
+                onReady(file.filePath)
+            }.onFailure { err ->
+                postMessage(err.message ?: "Unable to prepare barcode image.", true)
+            }
+        }
+    }
 
     class Factory(private val container: SmartCamAppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")

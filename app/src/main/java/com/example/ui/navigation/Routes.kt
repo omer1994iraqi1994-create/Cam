@@ -26,6 +26,7 @@ object Routes {
     const val CAMERA_CONTROL = "camera_control/{cameraId}"
     const val REMOTE_ACCESS = "remote_access"
     const val SECURITY_USERS = "security_users"
+    const val BARCODE_LINK = "barcode_link"
 
     fun addCamera(tab: Int = 2, editId: Long = -1L): String =
         "add_camera?tab=$tab&editId=$editId"

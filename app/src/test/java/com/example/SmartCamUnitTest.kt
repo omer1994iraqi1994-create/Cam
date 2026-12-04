@@ -2,6 +2,7 @@ package com.example
 
 import com.example.core.ai.MotionDetector
 import com.example.core.network.OnvifDiscoveryEngine
+import com.example.core.security.BarcodeParseResult
 import com.example.core.security.InputValidator
 import com.example.data.local.CameraBrand
 import com.example.data.local.VendorTemplates
@@ -130,5 +131,53 @@ class SmartCamUnitTest {
         val reolink = VendorTemplates.forBrand(CameraBrand.REOLINK, channel = 1)
         assertEquals(8000, reolink.defaultOnvifPort)
         assertEquals("/h264Preview_01_main", reolink.mainStreamPath)
+    }
+
+    @Test
+    fun parseAnyBarcodeHandlesVendorStickers1dSerialsAndEncryptedEnvelopes() {
+        // Hikvision / EZVIZ multi-line sticker
+        val hikRaw = "C12345678\nABCDEF\nDS-2CD2143G2-I"
+        val hik = InputValidator.parseAnyBarcode(hikRaw, "QR_CODE").getOrThrow()
+        assertTrue(hik is BarcodeParseResult.HardwareSticker)
+        val hikSticker = (hik as BarcodeParseResult.HardwareSticker).sticker
+        assertEquals("HIKVISION", hikSticker.brand)
+        assertEquals("DS-2CD2143G2-I", hikSticker.model)
+        assertEquals("C12345678", hikSticker.serialNumber)
+        assertEquals("ABCDEF", hikSticker.verificationCode)
+
+        // Dahua / Imou sticker with NVR model inference
+        val dahuaRaw = "{SN:8J01234PAZ12345,DT:XVR5104HS-I3,SC:L29X88}"
+        val dahua = InputValidator.parseAnyBarcode(dahuaRaw, "QR_CODE").getOrThrow()
+        assertTrue(dahua is BarcodeParseResult.HardwareSticker)
+        val dahuaSticker = (dahua as BarcodeParseResult.HardwareSticker).sticker
+        assertEquals("DAHUA", dahuaSticker.brand)
+        assertEquals("8J01234PAZ12345", dahuaSticker.serialNumber)
+        assertEquals("XVR5104HS-I3", dahuaSticker.model)
+        assertEquals("L29X88", dahuaSticker.verificationCode)
+        assertEquals("DVR", dahuaSticker.suggestedDeviceType)
+
+        // Reolink 16-char UID
+        val reolink = InputValidator.parseAnyBarcode("95270001A2B3C4D5", "QR_CODE").getOrThrow()
+        assertTrue(reolink is BarcodeParseResult.HardwareSticker)
+        assertEquals("REOLINK", (reolink as BarcodeParseResult.HardwareSticker).sticker.brand)
+
+        // Plain 1D linear CODE_128 serial barcode
+        val linear = InputValidator.parseAnyBarcode("SN20260498123", "CODE_128").getOrThrow()
+        assertTrue(linear is BarcodeParseResult.HardwareSticker)
+        val linearSticker = (linear as BarcodeParseResult.HardwareSticker).sticker
+        assertEquals("SN20260498123", linearSticker.serialNumber)
+        assertEquals("CODE_128", linearSticker.barcodeFormat)
+
+        // Encrypted pairing bundle prefix
+        val enc = InputValidator.parseAnyBarcode("scpro-enc-v1:120000:c2FsdA==:aXY=:Y2lwaGVy", "QR_CODE").getOrThrow()
+        assertTrue(enc is BarcodeParseResult.EncryptedBundle)
+
+        // Direct RTSP URI and metadata host rejection
+        val direct = InputValidator.parseAnyBarcode("rtsp://admin:secret@192.168.1.55:554/cam/realmonitor?channel=1&subtype=0", "QR_CODE").getOrThrow()
+        assertTrue(direct is BarcodeParseResult.SingleCamera)
+        assertEquals("DAHUA", (direct as BarcodeParseResult.SingleCamera).camera.brand)
+
+        assertTrue(InputValidator.parseAnyBarcode("rtsp://169.254.169.254:554/latest/meta-data", "QR_CODE").isFailure)
+        assertTrue(InputValidator.parseAnyBarcode("   ", "QR_CODE").isFailure)
     }
 }
